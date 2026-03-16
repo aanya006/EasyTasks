@@ -1,0 +1,326 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 15.3 (Debian 15.3-1.pgdg120+1)
+-- Dumped by pg_dump version 17.0 (DBngin.app)
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Name: tasks; Type: SCHEMA; Schema: -; Owner: postgres
+--
+
+CREATE SCHEMA tasks;
+
+
+ALTER SCHEMA tasks OWNER TO postgres;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: client; Type: TABLE; Schema: tasks; Owner: postgres
+--
+
+CREATE TABLE tasks.client (
+    id integer NOT NULL,
+    name text,
+    mobile text,
+    email text,
+    address text,
+    city text,
+    status smallint,
+    entity_id bigint,
+    user_create bigint,
+    user_edit bigint,
+    date_create timestamp without time zone,
+    date_edit timestamp without time zone
+);
+
+
+ALTER TABLE tasks.client OWNER TO postgres;
+
+--
+-- Name: employee; Type: TABLE; Schema: tasks; Owner: postgres
+--
+
+CREATE TABLE tasks.employee (
+    id integer NOT NULL,
+    name text,
+    mobile text,
+    email text,
+    city text,
+    password text,
+    prev_password text,
+    password_date timestamp without time zone,
+    "position" text,
+    work_location text,
+    start_date date,
+    end_date date,
+    entity_id bigint,
+    status smallint,
+    user_create bigint,
+    user_edit bigint,
+    date_create timestamp without time zone,
+    date_edit timestamp without time zone
+);
+
+
+ALTER TABLE tasks.employee OWNER TO postgres;
+
+--
+-- Name: employee_id_seq; Type: SEQUENCE; Schema: tasks; Owner: postgres
+--
+
+CREATE SEQUENCE tasks.employee_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE tasks.employee_id_seq OWNER TO postgres;
+
+--
+-- Name: employee_id_seq; Type: SEQUENCE OWNED BY; Schema: tasks; Owner: postgres
+--
+
+ALTER SEQUENCE tasks.employee_id_seq OWNED BY tasks.employee.id;
+
+
+--
+-- Name: entity; Type: TABLE; Schema: tasks; Owner: postgres
+--
+
+CREATE TABLE tasks.entity (
+    id integer NOT NULL,
+    name text,
+    date_create timestamp without time zone,
+    status smallint
+);
+
+
+ALTER TABLE tasks.entity OWNER TO postgres;
+
+--
+-- Name: entity_id_seq; Type: SEQUENCE; Schema: tasks; Owner: postgres
+--
+
+CREATE SEQUENCE tasks.entity_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE tasks.entity_id_seq OWNER TO postgres;
+
+--
+-- Name: entity_id_seq; Type: SEQUENCE OWNED BY; Schema: tasks; Owner: postgres
+--
+
+ALTER SEQUENCE tasks.entity_id_seq OWNED BY tasks.entity.id;
+
+
+--
+-- Name: tasks; Type: TABLE; Schema: tasks; Owner: postgres
+--
+
+CREATE TABLE tasks.tasks (
+    id integer NOT NULL,
+    parent_id bigint,
+    emp_id bigint,
+    task_name text,
+    date_assigned date,
+    task_status text,
+    status smallint,
+    date_due date,
+    date_end date,
+    task_desc text,
+    entity_id bigint,
+    client_id bigint,
+    user_create bigint,
+    user_edit bigint,
+    progress integer
+);
+
+
+ALTER TABLE tasks.tasks OWNER TO postgres;
+
+--
+-- Name: tasks_id_seq; Type: SEQUENCE; Schema: tasks; Owner: postgres
+--
+
+CREATE SEQUENCE tasks.tasks_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE tasks.tasks_id_seq OWNER TO postgres;
+
+--
+-- Name: tasks_id_seq; Type: SEQUENCE OWNED BY; Schema: tasks; Owner: postgres
+--
+
+ALTER SEQUENCE tasks.tasks_id_seq OWNED BY tasks.tasks.id;
+
+
+--
+-- Name: timesheet; Type: TABLE; Schema: tasks; Owner: postgres
+--
+
+CREATE TABLE tasks.timesheet (
+    id integer NOT NULL,
+    task_id bigint,
+    emp_id bigint,
+    client_id bigint,
+    start_time timestamp without time zone,
+    end_time timestamp without time zone
+);
+
+
+ALTER TABLE tasks.timesheet OWNER TO postgres;
+
+--
+-- Name: untitled_table_2_id_seq; Type: SEQUENCE; Schema: tasks; Owner: postgres
+--
+
+CREATE SEQUENCE tasks.untitled_table_2_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE tasks.untitled_table_2_id_seq OWNER TO postgres;
+
+--
+-- Name: untitled_table_2_id_seq; Type: SEQUENCE OWNED BY; Schema: tasks; Owner: postgres
+--
+
+ALTER SEQUENCE tasks.untitled_table_2_id_seq OWNED BY tasks.client.id;
+
+
+--
+-- Name: untitled_table_5_id_seq; Type: SEQUENCE; Schema: tasks; Owner: postgres
+--
+
+CREATE SEQUENCE tasks.untitled_table_5_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE tasks.untitled_table_5_id_seq OWNER TO postgres;
+
+--
+-- Name: untitled_table_5_id_seq; Type: SEQUENCE OWNED BY; Schema: tasks; Owner: postgres
+--
+
+ALTER SEQUENCE tasks.untitled_table_5_id_seq OWNED BY tasks.timesheet.id;
+
+
+--
+-- Name: client id; Type: DEFAULT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.client ALTER COLUMN id SET DEFAULT nextval('tasks.untitled_table_2_id_seq'::regclass);
+
+
+--
+-- Name: employee id; Type: DEFAULT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.employee ALTER COLUMN id SET DEFAULT nextval('tasks.employee_id_seq'::regclass);
+
+
+--
+-- Name: entity id; Type: DEFAULT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.entity ALTER COLUMN id SET DEFAULT nextval('tasks.entity_id_seq'::regclass);
+
+
+--
+-- Name: tasks id; Type: DEFAULT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.tasks ALTER COLUMN id SET DEFAULT nextval('tasks.tasks_id_seq'::regclass);
+
+
+--
+-- Name: timesheet id; Type: DEFAULT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.timesheet ALTER COLUMN id SET DEFAULT nextval('tasks.untitled_table_5_id_seq'::regclass);
+
+
+--
+-- Name: employee employee_pkey; Type: CONSTRAINT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.employee
+    ADD CONSTRAINT employee_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: entity entity_pkey; Type: CONSTRAINT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.entity
+    ADD CONSTRAINT entity_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: tasks tasks_pkey; Type: CONSTRAINT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.tasks
+    ADD CONSTRAINT tasks_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: client untitled_table_2_pkey; Type: CONSTRAINT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.client
+    ADD CONSTRAINT untitled_table_2_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: timesheet untitled_table_5_pkey; Type: CONSTRAINT; Schema: tasks; Owner: postgres
+--
+
+ALTER TABLE ONLY tasks.timesheet
+    ADD CONSTRAINT untitled_table_5_pkey PRIMARY KEY (id);
+
+
+--
+-- PostgreSQL database dump complete
+--
+

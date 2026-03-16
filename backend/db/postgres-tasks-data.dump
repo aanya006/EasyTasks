@@ -1,0 +1,164 @@
+--
+-- PostgreSQL database dump
+--
+
+-- Dumped from database version 15.3 (Debian 15.3-1.pgdg120+1)
+-- Dumped by pg_dump version 17.0 (DBngin.app)
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Data for Name: client; Type: TABLE DATA; Schema: tasks; Owner: postgres
+--
+
+COPY tasks.client (id, name, mobile, email, address, city, status, entity_id, user_create, user_edit, date_create, date_edit) FROM stdin;
+18	\N	\N	\N	\N	\N	0	\N	\N	\N	2024-08-12 18:50:59.895089	2024-08-12 18:50:59.895109
+19	\N	\N	\N	\N	\N	0	\N	\N	\N	2024-08-12 18:52:47.393595	2024-08-12 18:52:47.393604
+20	\N	\N	\N	\N	\N	0	\N	\N	\N	2024-08-12 19:09:48.746643	2024-08-12 19:09:48.746648
+21	w					0	\N	\N	\N	2024-08-12 19:24:41.734017	2024-08-12 19:24:41.734029
+14	Mr x 	9831218000	x@gmail.com		Mumbai 	0	\N	\N	\N	2024-07-15 23:54:25.498564	2024-07-15 23:54:25.498568
+16	Mr Strong	9452617929	strong@gmail.com		Delhi	0	\N	\N	\N	2024-07-16 00:05:22.976653	2024-07-16 00:05:22.976664
+27	Sunil Kumar Jain	9832525000	sunil@gmail.com	31 judges court road 	Bangalore 	1	\N	\N	\N	2024-08-30 21:35:42.599015	2024-08-30 21:35:42.599027
+17	Smera Kanaujia	9674608433	smera@gmail.com	Empire State Building, Floor 1. \nGurusaday Road, Manhattan\nBallygunge, Upper West Side\nKolkata, Arizona. 	Ranchi	1	\N	\N	\N	2024-07-16 11:38:02.960229	2024-07-16 11:38:02.960235
+15	Himanshu Patel	9673512388	patel@yahoo.com		Kolkata	1	\N	\N	\N	2024-07-15 23:55:08.596546	2024-07-15 23:55:08.596557
+23	Krishaang Sinha	9123456780	Sinha@gmail.com		Delhi	1	\N	\N	\N	2024-08-16 16:10:35.293227	2024-08-16 16:10:35.293237
+22	Shreya Jain	1234567890	shreya@gmail.com		Chennai	1	\N	\N	\N	2024-08-12 20:09:33.897105	2024-08-12 20:09:33.897111
+13	Vedansh Shah	9831218001	ved@gmail.com		Mumbai 	1	\N	\N	\N	2024-07-15 23:52:10.502812	2024-07-15 23:52:10.502822
+24	Saisha Tekriwal	8934217644	saisha@gmail.com	6 Hastings park road, Alipore. 	Kolkata	1	\N	\N	\N	2024-08-18 21:22:16.443137	2024-08-18 21:22:16.443146
+26	Bhavna Jain	1234567899	bhavna@gmail.com		Mumbai 	1	\N	\N	\N	2024-08-30 19:53:23.438565	2024-08-30 19:53:23.43857
+28	MrX	12346790	x@gmail.com		Kol	0	\N	\N	\N	2024-08-30 21:55:52.36526	2024-08-30 21:55:52.365264
+25	Arjun Agarwal	1234567890	akj1986@gmail.com		Kolkata	1	\N	\N	\N	2024-08-28 16:22:36.592569	2024-08-28 16:22:36.592576
+30	new draft client updated	1234567890	client@gmail.com		kolkata	0	\N	\N	\N	2025-01-23 00:59:22.988017	2025-01-23 00:59:22.988023
+29	Test	1234567890	client@gmail.com		Kolkata 	0	\N	\N	\N	2025-01-15 09:16:42.79954	2025-01-15 09:16:42.799572
+\.
+
+
+--
+-- Data for Name: employee; Type: TABLE DATA; Schema: tasks; Owner: postgres
+--
+
+COPY tasks.employee (id, name, mobile, email, city, password, prev_password, password_date, "position", work_location, start_date, end_date, entity_id, status, user_create, user_edit, date_create, date_edit) FROM stdin;
+6	Rahul Kumar 	7894561231	rahul@gmail.com	Kolkata	\N	\N	2024-07-15 23:59:50.157135	Supervisor\t	\N	2024-07-15	2024-07-15	\N	0	\N	\N	2024-07-15 23:59:50.157143	\N
+34	k	1234567890	k@gmail.com	kol	$2b$12$xC2J9m7Jm8bivSaWQxay8u20IFgjzXTvfbgq1c/YXnFfeCN0ClXRm	\N	2025-01-15 09:07:48.515878	k123456	\N	2025-01-15	2025-01-15	\N	0	\N	\N	2025-01-15 09:07:48.51589	\N
+22	k	1234567890	k@gmail.com	kol	\\x243262243132246430475a505a3974544771565764564e3977675263655a574f5a636f4e755065575637616935565633327a55534c49364b3356736d	\N	2024-08-03 15:46:55.507651	Employee	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 15:46:55.507658	\N
+26	employeeZ	1234567890	kZ@gmail.com	kol	$2b$12$mDUkfaqeBanlWk/nnS7Ch.sY6r.98uSpWRRA0eY0MJ4T7Qf3/PjzS	\N	2024-08-16 16:11:09.942363	Supervisor	\N	2024-08-16	2024-08-16	\N	0	\N	\N	2024-08-16 16:11:09.942371	\N
+24	k77	1234567890	k@gmail.com	kol	$2b$12$W.n8L7pK6fRVwHG8zX0/O.4ItQwPSVWgpapIVTL3GBK4YUGuLsTCq	\N	2024-08-12 19:08:19.062626	k123456	\N	2024-08-12	2024-08-12	\N	0	\N	\N	2024-08-12 19:08:19.062632	\N
+17	we	1234567890	n@gmail.com	kol	\\x2432622431322431434c5448747762344a6634637274377473496a7a4f374c6779482f4d67524f74666b4358786b74683773633442377a5a48745261	\N	2024-08-03 01:16:09.861337	Supervisor	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 01:16:09.861344	\N
+25	k	1234567890	k@gmail.com	kol	$2b$12$4PycJR/Tgjp4LHjahQQ4Ku461fKwOwnHOhXIK5eRuuitYBC6OCziW	\N	2024-08-12 20:32:14.074203	k123456	\N	2024-08-12	2024-08-12	\N	0	\N	\N	2024-08-12 20:32:14.07421	\N
+21	X	1234567890	x@gmail.com	kol	$2b$12$tDQ7Dbp75cCym4LM1RTiiuJaIUqG/bLtldF7F68a7XPmL5bVmTnAe	\N	2024-08-03 15:26:49.72606	Middle Management	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 15:26:49.726069	\N
+15	neeraj	1234567890	n@gmail.com	kolkata	aanya1234	\N	2024-08-03 01:10:35.886893	Employee	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 01:10:35.886905	\N
+16	neeraj	1234567890	n@gmail.com	kolkata	aanya	\N	2024-08-03 01:10:50.424344	Employee	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 01:10:50.424351	\N
+35	k	1234567890	k@gmail.com	kol	$2b$12$PlhyR8HO82BLh3iOV2puNefA3uwbXbJ7/ZPdWJm3CrqB8P.nkAy9W	\N	2025-01-15 09:08:40.385453	k123456	\N	2025-01-15	2025-01-15	\N	1	\N	\N	2025-01-15 09:08:40.38546	\N
+23	Sania Ghosh updated 	9124567890	sania@gmail.com	Kolkata	$2b$12$72eBI34Sr.pD70FPDUtKSuEoM/iOSIMKTnzhsWPRtbRcpkDMh41jC	\N	2024-08-03 15:52:29.63281	Employee	\N	2024-08-03	2024-08-03	\N	1	\N	\N	2024-08-03 15:52:29.632819	\N
+29	Gautam	1234567890	gautam@gmail.com	Kolkata	$2b$12$q.89DdoICktvRaUaMCd41ew0sPapmYF3IQSm7VZ/07iuv8gogKCR2	\N	2024-08-22 21:07:54.500203	Manager	\N	2024-08-22	2024-08-22	\N	0	\N	\N	2024-08-22 21:07:54.500208	\N
+28	Gautam	1234567890	gautam@gmail.com	Kolkata	$2b$12$s14Js1POgVZ/FWcpwEUZtOzOV2cDuwuwaXDzgLUGiXCdUjXgumFOm	\N	2024-08-22 21:06:48.382596	Manager	\N	2024-08-22	2024-08-22	\N	0	\N	\N	2024-08-22 21:06:48.382602	\N
+12	Aanya Jainism	1234567890	wewweee@gmail.com	kolkata	\N	\N	2024-07-16 12:44:38.14417	Employee	\N	2024-07-16	2024-07-16	\N	0	\N	\N	2024-07-16 12:44:38.144178	\N
+27	Gautam Jain	8994567892	gautam@gmail.com	Kolkata	$2b$12$8RfBLZqTN82I21MhTdYYT.mc7KkxqP6Zf/b1TEPwP/NadGBwuCsxC	\N	2024-08-22 21:06:39.173823	Manager	\N	2024-08-22	2024-08-22	\N	1	\N	\N	2024-08-22 21:06:39.173831	\N
+9	Pranay Agarwal 	8765674321	pranay@gmail.com	Mumbai	\N	\N	2024-07-16 00:06:07.142998	Middle Management	\N	2024-07-16	2024-07-16	\N	1	\N	\N	2024-07-16 00:06:07.143049	\N
+32	Kriti Sanon	9834567890	kriti@gmail.com	Kolkata	$2b$12$hhk1h7Y783Sk.tEgQTi83ey3HzAKQTgbjc09Foq9LPESN3xPSG1JW	\N	2024-08-30 19:52:17.938362	Employee	\N	2024-08-30	2024-08-30	\N	1	\N	\N	2024-08-30 19:52:17.938369	\N
+18	Aanya	1234567890	n@gmail.com	Kolkata	\\x243262243132246333584e4a596d5957724b587a504d51634c7851614f2e53663035324f56337763637961726e59484f59616451624e566d30536f4f	\N	2024-08-03 01:16:16.735674	Supervisor	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 01:16:16.735687	\N
+19	Anay k	1234567890	m@gmail.com	kolk	\\x243262243132246d4d542f4450307469652e4a6f423830617a2f53432e4b6e34633878306f75526b73734d597459615933326b4d6f304a4b4179766d	\N	2024-08-03 01:31:45.74401	Employee	\N	2024-08-03	2024-08-03	\N	0	\N	\N	2024-08-03 01:31:45.744027	\N
+7	Pari Singh	9342342341	pari@gmail.com	Pune	\N	\N	2024-07-16 00:04:38.985713	Employee	\N	2024-07-16	2024-07-16	\N	1	\N	\N	2024-07-16 00:04:38.985721	\N
+13	Neha Jain	9934567890	neha@gmail.com	California	\N	\N	2024-07-17 20:50:39.378594	Middle Management	\N	2024-07-17	2024-07-17	\N	1	\N	\N	2024-07-17 20:50:39.378604	\N
+30	Rihaan Vir Singh 	6678567890	r@gmail.com	Kolkata	$2b$12$2LxqojWz2a0mFc4jO.Wx/uvpYWRrqLX61vF349u6csuOJTOzWqlNu	\N	2024-08-22 21:53:26.447082	Employee	\N	2024-08-22	2024-08-22	\N	1	\N	\N	2024-08-22 21:53:26.44709	\N
+14	Neeraj Kumar Jain	9434567890	neeraj@gmail.com	Kolkata	aanya1234	\N	2024-08-03 01:10:14.456206	Employee	\N	2024-08-03	2024-08-03	\N	1	\N	\N	2024-08-03 01:10:14.456215	\N
+31	Arham Jain	9435567890	avaan@gmail.com	Kolkata	$2b$12$pHc9tMmrqpcBi4s281LPj.kAu7OGt6gAU3.LW23S5zVJIXGYz/sNy	\N	2024-08-28 16:24:14.579276	Employee	\N	2024-08-28	2024-08-28	\N	1	\N	\N	2024-08-28 16:24:14.579283	\N
+20	Aarika Agarwal	8934567890	a@gmail.com	Kolkata	\\x243262243132244b5137745a684b4563672f6f7142617934664552594f42454a354c446a65745351382e477545494d7a6b48356e5845453649473375	\N	2024-08-03 15:16:34.198054	Supervisor	\N	2024-08-03	2024-08-03	\N	1	\N	\N	2024-08-03 15:16:34.198061	\N
+33	k	1234567890	k@gmail.com	kol	$2b$12$hs8zBeo9.LN3jm8gjXNOF.Eru8WVgQ4DMEBTHk0Cl./aM/XZdhKTW	\N	2024-08-30 21:56:42.783786	k123456	\N	2024-08-30	2024-08-30	\N	0	\N	\N	2024-08-30 21:56:42.783792	\N
+\.
+
+
+--
+-- Data for Name: entity; Type: TABLE DATA; Schema: tasks; Owner: postgres
+--
+
+COPY tasks.entity (id, name, date_create, status) FROM stdin;
+\.
+
+
+--
+-- Data for Name: tasks; Type: TABLE DATA; Schema: tasks; Owner: postgres
+--
+
+COPY tasks.tasks (id, parent_id, emp_id, task_name, date_assigned, task_status, status, date_due, date_end, task_desc, entity_id, client_id, user_create, user_edit, progress) FROM stdin;
+29	\N	14	Send Updated Balance Sheet 	2024-08-30	\N	0	2024-08-31	2024-08-30	Please do this asap	\N	27	\N	\N	67
+17	\N	7	aa	2024-08-12	\N	0	2024-07-31	2024-08-12	aa	\N	16	\N	\N	\N
+18	\N	6	Aanya	2024-08-16	\N	0	2024-08-24	2024-08-16	123	\N	17	\N	\N	\N
+16	\N	7	updated 16	2024-08-12	\N	0	2024-07-30	2024-08-12	aa	\N	17	\N	\N	\N
+13	\N	9	Finish tax 	2024-07-16	\N	0	2024-07-25	2024-07-16		\N	15	\N	\N	\N
+21	\N	12	beat ahan up	2024-08-18	\N	0	2024-08-19	2024-08-18	ahan sucks 	\N	22	\N	\N	\N
+22	\N	12	beat ahan up	2024-08-18	\N	0	2024-08-19	2024-08-18	ahan sucks 	\N	22	\N	\N	\N
+20	\N	12	beat ahan up	2024-08-18	\N	0	2024-08-19	2024-08-18	ahan sucks 	\N	22	\N	\N	\N
+14	\N	12	Create a task 	2024-07-16	\N	0	2024-07-17	2024-07-16	disandiasndisandas	\N	15	\N	\N	99
+19	\N	20	make cold coffee	2024-08-18	\N	0	2024-08-18	2024-08-18	 will do the work, only reminding required	\N	24	\N	\N	35
+25	\N	14	task 33	2024-08-30	\N	0	2024-08-21	2024-08-30		\N	22	\N	\N	\N
+23	\N	14	task 23	2024-08-22	\N	0	2024-08-06	2024-08-22	1234	\N	24	\N	\N	64
+12	\N	9	Finish tax reports	2024-07-16	\N	0	2024-07-25	2024-07-16		\N	15	\N	\N	15
+15	\N	13	Task 5	2024-07-17	\N	0	2024-07-18	2024-07-17		\N	15	\N	\N	45
+24	\N	7	Bank Reconciliation To Be Updated 	2024-08-28	\N	1	2024-09-28	2024-08-28		\N	15	\N	\N	74
+27	\N	13	File GST return 	2024-08-30	\N	1	2024-08-24	2024-08-30		\N	22	\N	\N	100
+30	\N	13	Send Tax reports 	2025-01-10	\N	1	2024-08-31	2025-01-10	Please ensure formatting is done appropriately 	\N	27	\N	\N	25
+26	\N	30	Bank payments Due 	2024-08-30	\N	1	2024-08-24	2024-08-30	for Vendors Payable for more than 30 days	\N	22	\N	\N	100
+31	\N	30	Please send latest tax reports 	2025-01-15	\N	1	2025-01-16	2025-01-15		\N	15	\N	\N	100
+28	\N	30	Send Receivables Reports 	2024-08-30	\N	1	2024-08-31	2024-08-30	With 30/60/90 days aging	\N	26	\N	\N	23
+32	\N	9	DRAFT	2025-01-23	\N	1	2025-01-24	2025-01-23	draft desc	\N	27	\N	\N	\N
+\.
+
+
+--
+-- Data for Name: timesheet; Type: TABLE DATA; Schema: tasks; Owner: postgres
+--
+
+COPY tasks.timesheet (id, task_id, emp_id, client_id, start_time, end_time) FROM stdin;
+\.
+
+
+--
+-- Name: employee_id_seq; Type: SEQUENCE SET; Schema: tasks; Owner: postgres
+--
+
+SELECT pg_catalog.setval('tasks.employee_id_seq', 35, true);
+
+
+--
+-- Name: entity_id_seq; Type: SEQUENCE SET; Schema: tasks; Owner: postgres
+--
+
+SELECT pg_catalog.setval('tasks.entity_id_seq', 1, false);
+
+
+--
+-- Name: tasks_id_seq; Type: SEQUENCE SET; Schema: tasks; Owner: postgres
+--
+
+SELECT pg_catalog.setval('tasks.tasks_id_seq', 32, true);
+
+
+--
+-- Name: untitled_table_2_id_seq; Type: SEQUENCE SET; Schema: tasks; Owner: postgres
+--
+
+SELECT pg_catalog.setval('tasks.untitled_table_2_id_seq', 30, true);
+
+
+--
+-- Name: untitled_table_5_id_seq; Type: SEQUENCE SET; Schema: tasks; Owner: postgres
+--
+
+SELECT pg_catalog.setval('tasks.untitled_table_5_id_seq', 1, false);
+
+
+--
+-- PostgreSQL database dump complete
+--
+
